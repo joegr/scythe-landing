@@ -13,7 +13,7 @@
     gtag('config', 'G-5445WH0KNH');
   </script>
   <title>scythe</title>
-  <meta name="description" content="Scythe is a workspace for debate evidence: cut, mark, file and print cards and cases, word for word from the source. Each team has its own private, invite-only Scythe, and everything prints for rounds without laptops.">
+  <meta name="description" content="Scythe is a workspace for debate evidence: cut, mark, file and print cards and cases, word for word from the source. Each team has its own private, invite-only Scythe, everything prints for rounds without laptops, and practice rounds against an AI debater quote the team’s own cards.">
   <link rel="stylesheet" href="styles.css">
   <!-- Where the signup form posts: the relay in relay/, which writes to a private repo. -->
   <meta name="signup-endpoint" content="https://scythe-signup.fly.dev/">
@@ -28,6 +28,7 @@
         <a href="#how">how it works</a>
         <a href="#print">print</a>
         <a href="#rounds">timer</a>
+        <a href="#practice">practice</a>
         <a href="#trust">trust</a>
         <a href="#signup">early access</a>
       </nav>
@@ -159,6 +160,18 @@
         </ul>
       </section>
 
+      <section id="practice" class="gap">
+        <h2>Practice rounds</h2>
+        <p>In testing: a practice partner that debates from your team’s cards. Choose a motion and a format, take a seat, and debate an AI that argues the other side, or let it fill every seat and listen. It runs on a single Mac with an open model (Qwen3, with 8 billion parameters), so nothing said in the round leaves that computer.</p>
+        <ul class="list">
+          <li><strong>Real formats.</strong> Public Forum with two speakers a side, in the NSDA’s order: constructive, crossfire, rebuttal, summary, grand crossfire and final focus, with a partner’s note before each summary and final focus in place of prep. Lincoln-Douglas with cross-examination, and shorter rounds for a quick drill. Each speech stops at its word limit, about 150 words a minute.</li>
+          <li><strong>It speaks, and it listens.</strong> Each AI speaker is heard aloud in its own voice, a sentence at a time as it is written, and the first words come within seconds of starting. Speak your own turns and they are written down as you pause, for you to check before you send; or type them. To read a card aloud, say “card 941 says, quote”, the words, and “end quote”.</li>
+          <li><strong>Every quote is checked against the card.</strong> The AI quotes your team’s cards by number, and every quote, the AI’s and yours, is checked word for word. A quote off by a few words is replaced with the card’s real words; anything else is thrown out and counted against the speaker. Click a quote to open the card at exactly those words. A number that appears in no card is flagged, so an invented statistic stands out.</li>
+          <li><strong>A ballot, with a caveat.</strong> An AI judge gives a winner, speaker points from 25 to 30 and a reason, reading only the cards the round quoted. Treat it as a second opinion: a small model can miss a speech that argues the wrong side.</li>
+          <li><strong>The round is kept.</strong> The transcript, a recording whose captions line up with it sentence by sentence, and a table of every quote. A round cut off midway can be resumed. Each speech’s quotes are written the way a Scythe case quotes a card, ready to go into one.</li>
+        </ul>
+      </section>
+
       <section id="trust" class="gap">
         <h2>Security and trust</h2>
         <ul class="list">
@@ -166,7 +179,7 @@
           <li><strong>Membership by invitation.</strong> No one can create an account without an invite code from a team admin. A personal invite expires after two weeks; a school code, for a whole squad of up to 500, lasts a year. Either can be revoked sooner. A new member sees none of the team’s work until an admin lets them in, and every sign-in expires after 30 days.</li>
           <li><strong>Roles.</strong> Admins, usually coaches, invite and remove members and appoint other admins. Removing a member signs them out on every device at once. A team always keeps at least one admin.</li>
           <li><strong>Sign-in.</strong> Members sign in with a passkey, using Face ID, Touch ID or a device passcode, so there is no password to steal. Email and password is also available; passwords are stored only as an irreversible hash, and repeated wrong attempts on an account are limited, to stop passwords being guessed by repeated tries.</li>
-          <li><strong>Scanned pictures.</strong> A team’s Scythe sends each scanned picture over an encrypted connection to Scythe’s reading service, which every team shares. It reads the picture in memory, stores nothing, keeps no record of what it read, and sends back only the words and their marks. In the iPhone and iPad app, the picture is read on the device itself, and the camera stays level however the iPad is held.</li>
+          <li><strong>Scanned pictures.</strong> A team’s Scythe sends each scanned picture over an encrypted connection to Scythe’s reading service, which every team shares. It reads the picture in memory, stores nothing, keeps no record of what it read, and sends back only the words and their marks. The iPhone and iPad app finds the card’s edges on the device, so the camera can take the picture as the card holds still, and sends the picture to the team’s Scythe the same way; nothing is read on the phone. The one exception is a team that volunteers as a training school for scanning: the reading service keeps that team’s scanned pictures so its own members can write down what each page really says, which is how scanning gets better. That team sees only its own pictures, every member is told on the page before saving that the picture is kept, and no other team’s pictures are kept.</li>
           <li><strong>Accountability.</strong> Every edit is recorded under the username of the member who made it, and each card’s full history is visible.</li>
           <li><strong>Student privacy.</strong> Histories show usernames only, never names or email addresses.</li>
           <li><strong>A polite reader.</strong> When Scythe opens a link, it tells the site plainly that it is one person’s reader, not a crawler, follows the site’s rules, and never works around a block. Nothing it reads is kept for AI training.</li>
@@ -178,7 +191,7 @@
         <ul class="list">
           <li><strong>Any browser.</strong> The same cards and history on a laptop, phone or tablet. On an iPhone or iPad, Scythe can be added to the Home Screen and opens like an app. A native app for iPhone and iPad is in testing: the same pages, with the tabs in the top bar on an iPad and a hardware keyboard’s 1, 2 and 3 marking words.</li>
           <li><strong>Scanning.</strong> On a phone or tablet, “Scan a card” opens the camera inside Scythe with a frame to fit the card in, as an ID scanner does. Scythe outlines the card as it finds it and takes the picture once the card holds still; a saved photo or a screenshot works too. Scythe reads the words and the underlining and highlighting on the paper, then shows the result full screen, as the card it will be, to check and mark before saving. A card with no tag is saved as “Untitled”. Each draft waits on the team’s Scythe for the member who scanned it, on any device; only the words wait, never the picture. A word the page was misread as can be fixed to what’s printed, and the card’s marks stay where they were. Coming soon: a box, unticked unless you tick it, to share a checked scan to help improve scanning, and a way to have everything you shared forgotten.</li>
-          <li><strong>Nudges.</strong> Optional reminders, off by default. Scythe checks once a day. A debater receives one after three days without cutting a card, then once a week while it stays quiet, four at most; a coach receives one when no debater on the team has cut a card in three days. They arrive as a notification on a laptop or phone. A school can also have them by email through its own Mailchimp audience, kept on that school’s server alone; no school’s members are ever pooled with another’s. Enabling them shares only your username, team name, role and email. A small AI writes each one-line reminder from those details and the day count; it never sees a card.</li>
+          <li><strong>Nudges.</strong> Optional reminders, off by default. Scythe checks once a day. A debater receives one after three days without cutting a card, then once a week while it stays quiet, four at most; a coach receives one when no debater on the team has cut a card in three days. They arrive as a notification in the browser, on a laptop or phone. Coming soon: in the iPhone app, as the app’s own notification. A school can also have them by email through its own Mailchimp audience, kept on that school’s server alone; no school’s members are ever pooled with another’s. Enabling them shares only your username, team name, role and email. A small AI writes each one-line reminder from those details and the day count; it never sees a card.</li>
         </ul>
       </section>
 
