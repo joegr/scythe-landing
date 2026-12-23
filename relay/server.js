@@ -6,6 +6,10 @@ import { createServer } from 'node:http'
 import { record } from './record.js'
 
 const { GITHUB_TOKEN, SIGNUPS_REPO, ALLOWED_ORIGINS = '', PORT = 8080 } = process.env
+// The header the host's proxy puts the caller's address in. Only one the proxy overwrites: a caller could otherwise
+// claim any address and never be limited. Unset, the limit goes by the socket's peer.
+const IP_HEADER = (process.env.SCYTHE_CLIENT_IP_HEADER || (process.env.FLY_APP_NAME ? 'Fly-Client-IP' : '')).toLowerCase()
+const caller = (req) => String(req.headers[IP_HEADER] ?? '').split(',').at(-1).trim() || req.socket.remoteAddress
 if (!GITHUB_TOKEN || !SIGNUPS_REPO) throw new Error('GITHUB_TOKEN and SIGNUPS_REPO must be set')
 
 const allowed = ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
@@ -44,7 +48,7 @@ createServer(async (req, res) => {
   if (req.method === 'OPTIONS') { res.writeHead(204, cors); return res.end() }
   if (req.method !== 'POST') return reply(405, { error: 'method not allowed' })
   if (!cors['Access-Control-Allow-Origin']) return reply(403, { error: 'origin not allowed' })
-  if (limited(req.headers['fly-client-ip'] || req.socket.remoteAddress)) return reply(429, { error: 'too many requests, try again in a minute' })
+  if (limited(caller(req))) return reply(429, { error: 'too many requests, try again in a minute' })
 
   let raw = ''
   for await (const chunk of req) { raw += chunk; if (raw.length > 4096) return reply(413, { error: 'too large' }) }

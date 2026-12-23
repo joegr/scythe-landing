@@ -1,0 +1,15 @@
+# The signup relay, as scythe-server's deploy/ runs it on any host:
+#   GITHUB_TOKEN=... scythe-server/deploy/scythe-deploy service scythe-landing/relay
+app = "scythe-signup"
+port = 8080
+health = "/health"
+health_key = "ok"
+secrets = ["GITHUB_TOKEN"]
+idle = "suspend"
+cpus = 1
+memory_mb = 256
+
+[env]
+SIGNUPS_REPO = "joegr/scythe-signups"
+# Where the page is served from, comma-separated; only these may post a signup.
+ALLOWED_ORIGINS = "https://joegr.github.io"
