@@ -149,3 +149,10 @@ footer { margin-top: 5rem; border-top: 3px solid var(--ink); padding-top: 1rem; 
 .timer-table { border-collapse: collapse; width: 100%; }
 .timer-table th, .timer-table td { text-align: left; padding: .3rem .75rem .3rem 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .timer-table th { border-top: 0; font-weight: 600; }
+
+/* ---------- find the best quote (play.js) ---------- */
+.play-words { font-size: clamp(1.08rem, 4.4vw, 1.25rem); line-height: 2; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+.play-words.still { cursor: auto; user-select: auto; -webkit-user-select: auto; }
+.play-words:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.play-words .sel { background: var(--rule); box-shadow: .3em 0 0 var(--rule); }
+.play-words .at { text-decoration: underline 2px var(--accent); text-underline-offset: .3em; }
