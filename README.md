@@ -5,6 +5,7 @@ A static page on GitHub Pages that collects emails and lets a visitor try cuttin
 | Path | What it is |
 | --- | --- |
 | `site/` | The page: plain HTML, CSS and JS, no build step. GitHub Pages serves this folder. |
+| `site/play.js` | The "find the best quote" demo: one public-domain passage and two claims to cut from it, compared with our own cut. It runs only in the browser and sends nothing. |
 | `site/demo.js` | The "Try it" demo: fetches a Wikipedia article (or any page that allows cross-origin reads, or pasted text), cuts a card of at most 100 words snapped to whole words, marks it with keys 1–3, shows the read-aloud version and copies it for Word. It runs only in the browser and sends nothing to Scythe. |
 | `relay/` | A small Node server on Fly.io. It holds a GitHub token and writes each signup into the private repo `joegr/scythe-signups`. |
 | `.github/workflows/pages.yml` | Deploys `site/` on every push to `main` that touches it. |

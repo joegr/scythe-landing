@@ -28,6 +28,7 @@
         <a href="#how">how it works</a>
         <a href="#print">print</a>
         <a href="#rounds">timer</a>
+        <a href="#play">play</a>
         <a href="#practice">practice</a>
         <a href="#trust">trust</a>
         <a href="#signup">early access</a>
@@ -160,6 +161,18 @@
         </ul>
       </section>
 
+      <section id="play" class="gap">
+        <h2>Try it: find the best quote</h2>
+        <p>Coming soon: a game made of your team’s own cards. Scythe shows you a claim and the passage a teammate cut it from. You cut it before you see where they did. Here is one to try; it runs in your browser and saves nothing.</p>
+        <div id="play-demo" class="gap"></div>
+        <ul class="list">
+          <li><strong>Agreeing settles it.</strong> When two of you choose the same words without seeing each other’s, that is the quote. When you differ, each of you picks the cut you would read in a round.</li>
+          <li><strong>Then narrow it.</strong> Underline, highlight and emphasize inside the quote. If nobody has marked the card yet, your marks go on it, under your name.</li>
+          <li><strong>Keep or drop.</strong> With a minute to spare, answer Scythe’s guesses at what to mark. Each answer helps Scythe learn how your team cuts.</li>
+          <li><strong>No points, ranks or streaks.</strong> What is left to do is a field of standing stalks, and the undertaker mows what you finish.</li>
+        </ul>
+      </section>
+
       <section id="practice" class="gap">
         <h2>Practice rounds</h2>
         <p>In testing: a practice partner that debates from your team’s cards. Choose a motion and a format, take a seat, and debate an AI that argues the other side, or let it fill every seat and listen. It runs on a single Mac with an open model (Qwen3, with 8 billion parameters), so nothing said in the round leaves that computer.</p>
@@ -267,6 +280,7 @@
   </script>
   <script type="module" src="demo.js"></script>
   <script type="module" src="timer.js"></script>
+  <script type="module" src="play.js"></script>
   <script type="module">
     // The undertaker (undertaker.js, the same file as the web app's signed-out page): he peeks in, drops onto the word, and strolls.
     import { mountUndertaker } from './undertaker.js'
